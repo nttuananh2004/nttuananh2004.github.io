@@ -3,10 +3,22 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Computer Vision & Perceptive AI (2026–27) coursework directory for Nguyen Tran Tuan Anh at Vietnamese-German University.">
+  <meta name="description" content="Computer Vision & Perceptive AI (2026–27) coursework archive for Nguyen Tran Tuan Anh at Vietnamese-German University.">
   <title>Computer Vision &amp; Perceptive AI — Nguyen Tran Tuan Anh</title>
   <style>
-    /* Global reset and strict flat geometry */
+    /* Archival editorial palette and strict flat geometry */
+    :root {
+      --paper: #f8f7f3;
+      --paper-tint: #efede6;
+      --ink: #141413;
+      --ink-muted: #52514c;
+      --rule: #cfcdc4;
+      --accent: #1b4d3e;
+      --accent-tint: #e8efe9;
+      --font-serif: Georgia, "Times New Roman", serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+
     *,
     *::before,
     *::after {
@@ -16,70 +28,38 @@
 
     html {
       font-size: 16px;
-      background-color: #fdfdfc;
-      color: #1a1a1a;
+      background-color: var(--paper);
+      color: var(--ink);
     }
 
     body {
       margin: 0;
       padding: 0;
-      background-color: #fdfdfc;
-      color: #1a1a1a;
-      font-family: Georgia, "Times New Roman", serif;
+      background-color: var(--paper);
+      color: var(--ink);
+      font-family: var(--font-serif);
       line-height: 1.62;
       text-align: left;
       -webkit-font-smoothing: antialiased;
     }
 
-    /* Single-column academic container */
     .page {
-      max-width: 780px;
+      max-width: 920px;
       margin: 0 auto;
-      padding: 3rem 1.5rem 4rem;
+      padding: 1.5rem 1.75rem 4rem;
     }
 
     h1,
     h2,
     h3,
     p,
-    ul {
+    ul,
+    dl {
       margin-top: 0;
     }
 
-    h1 {
-      font-size: 2rem;
-      font-weight: normal;
-      line-height: 1.2;
-      margin-bottom: 0.45rem;
-      letter-spacing: -0.01em;
-    }
-
-    h2 {
-      font-size: 1.15rem;
-      font-weight: bold;
-      line-height: 1.3;
-      margin-bottom: 0.4rem;
-      color: #1a1a1a;
-    }
-
-    h3 {
-      font-size: 1.05rem;
-      font-weight: bold;
-      line-height: 1.35;
-      margin-bottom: 0.4rem;
-      color: #1a1a1a;
-    }
-
-    p {
-      margin-bottom: 0.85rem;
-    }
-
-    p:last-child {
-      margin-bottom: 0;
-    }
-
     a {
-      color: #0044aa;
+      color: var(--accent);
       text-decoration: none;
     }
 
@@ -91,250 +71,372 @@
     }
 
     .mono {
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 0.82rem;
-      color: #4a4a4a;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      font-variant-numeric: tabular-nums;
+      color: var(--ink-muted);
     }
 
-    .muted {
-      color: #4a4a4a;
-    }
-
-    /* Header */
-    header {
-      padding-bottom: 1.35rem;
-    }
-
-    .course-kicker {
-      margin-bottom: 0.5rem;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-    }
-
-    .header-sub {
-      color: #4a4a4a;
-      margin-bottom: 1.1rem;
-    }
-
-    .student-bar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 0.75rem 1.25rem;
-      padding-top: 0.9rem;
-      border-top: 1px solid #d0d0d0;
-    }
-
-    .student-meta {
-      font-size: 0.94rem;
-      color: #1a1a1a;
-    }
-
-    .student-meta .sep {
-      margin: 0 0.5rem;
-      color: #4a4a4a;
-    }
-
-    .profile-btn {
-      display: inline-block;
-      padding: 0.38rem 0.8rem;
-      border: 1px solid #1a1a1a;
-      color: #1a1a1a;
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 0.82rem;
-      text-decoration: none;
-      white-space: nowrap;
-    }
-
-    .profile-btn:hover,
-    .profile-btn:focus {
-      background-color: #1a1a1a;
-      color: #fdfdfc;
-      text-decoration: none;
-    }
-
-    /* Horizontal lowercase anchor navigation */
-    nav {
-      border-top: 1px solid #d0d0d0;
-      border-bottom: 1px solid #d0d0d0;
-      padding: 0.6rem 0;
-      margin-bottom: 2rem;
-    }
-
-    nav ul {
-      list-style: none;
-      margin: 0;
-      padding: 0;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.45rem 1.4rem;
-    }
-
-    nav a {
-      font-size: 0.94rem;
-      text-transform: lowercase;
-    }
-
-    /* Sections */
-    main section {
-      padding: 1.75rem 0;
-      border-top: 1px solid #d0d0d0;
-    }
-
-    main section:first-child {
-      padding-top: 0;
-      border-top: none;
-    }
-
-    .section-note {
-      font-size: 0.94rem;
-      color: #4a4a4a;
-      margin-bottom: 1.25rem;
-    }
-
-    /* 4-column flat deliverables ledger */
-    .deliverables-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      border-top: 1px solid #1a1a1a;
-      border-bottom: 1px solid #d0d0d0;
-    }
-
-    .deliverable-item {
-      padding: 0.8rem 0.85rem 0.8rem 0;
-      border-right: 1px solid #d0d0d0;
-    }
-
-    .deliverable-item:not(:first-child) {
-      padding-left: 0.85rem;
-    }
-
-    .deliverable-item:last-child {
-      border-right: none;
-      padding-right: 0;
-    }
-
-    .deliverable-label {
-      display: block;
-      color: #1a1a1a;
-      font-weight: bold;
-      margin-bottom: 0.3rem;
-    }
-
-    .deliverable-desc {
-      font-size: 0.86rem;
-      line-height: 1.48;
-      color: #4a4a4a;
-      margin: 0;
-    }
-
-    /* Assignment entries */
-    .assignment {
-      padding: 1.35rem 0;
-      border-top: 1px solid #d0d0d0;
-    }
-
-    .assignment:first-of-type {
-      border-top: 1px solid #1a1a1a;
-    }
-
-    .assignment:last-of-type {
-      padding-bottom: 0;
-    }
-
-    .assignment-head {
+    /* Top journal running header */
+    .running-bar {
       display: flex;
       justify-content: space-between;
       align-items: baseline;
       flex-wrap: wrap;
-      gap: 0.35rem 1rem;
-      margin-bottom: 0.45rem;
+      gap: 0.4rem 1rem;
+      padding-bottom: 0.65rem;
+      border-bottom: 2px solid var(--ink);
+      margin-bottom: 2.25rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
     }
 
-    .assignment-id {
-      color: #1a1a1a;
-      font-weight: bold;
-      margin-right: 0.5rem;
+    .running-bar strong {
+      color: var(--ink);
+      font-weight: 600;
     }
 
-    .assignment-title {
-      font-size: 1.05rem;
-      font-weight: bold;
-      color: #1a1a1a;
+    /* Asymmetric editorial masthead */
+    .masthead {
+      display: grid;
+      grid-template-columns: 1.45fr 1fr;
+      gap: 2.5rem;
+      align-items: start;
+      padding-bottom: 2.25rem;
+      border-bottom: 1px solid var(--ink);
     }
 
-    .assignment-meta {
-      white-space: nowrap;
+    .kicker {
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-weight: 600;
+      margin-bottom: 0.7rem;
     }
 
-    .assignment-meta .sep {
-      margin: 0 0.4rem;
+    h1 {
+      font-size: 2.65rem;
+      font-weight: normal;
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+      margin-bottom: 1rem;
+      color: var(--ink);
     }
 
-    .assignment-desc {
-      font-size: 0.95rem;
-      color: #1a1a1a;
+    h1 em {
+      font-style: italic;
+      color: var(--accent);
+    }
+
+    .lead {
+      font-size: 1rem;
+      color: var(--ink-muted);
+      max-width: 34rem;
+      margin-bottom: 1.5rem;
+    }
+
+    /* Inline lowercase anchor navigation */
+    nav ul {
+      list-style: none;
+      margin: 0;
+      padding: 0.65rem 0 0;
+      border-top: 1px solid var(--rule);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem 1.35rem;
+    }
+
+    nav a {
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      color: var(--ink);
+      text-transform: lowercase;
+    }
+
+    nav a:hover,
+    nav a:focus {
+      color: var(--accent);
+    }
+
+    /* Archival student dossier block */
+    .dossier {
+      border: 1px solid var(--ink);
+      background-color: var(--paper);
+    }
+
+    .dossier-head {
+      padding: 0.45rem 0.9rem;
+      background-color: var(--paper-tint);
+      border-bottom: 1px solid var(--ink);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink);
+    }
+
+    .dossier-list {
+      margin: 0;
+      padding: 0;
+    }
+
+    .dossier-row {
+      display: grid;
+      grid-template-columns: 6.2rem 1fr;
+      gap: 0.5rem;
+      padding: 0.52rem 0.9rem;
+      border-bottom: 1px solid var(--rule);
+      font-size: 0.9rem;
+    }
+
+    .dossier-row dt {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--ink-muted);
+      padding-top: 0.14rem;
+    }
+
+    .dossier-row dd {
+      margin: 0;
+      color: var(--ink);
+    }
+
+    .dossier-action {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.65rem 0.9rem;
+      background-color: var(--ink);
+      color: var(--paper);
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      letter-spacing: 0.03em;
+      text-decoration: none;
+    }
+
+    .dossier-action:hover,
+    .dossier-action:focus {
+      background-color: var(--accent);
+      color: var(--paper);
+      text-decoration: none;
+    }
+
+    /* Main sections */
+    main section {
+      padding: 2.35rem 0;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    main section:last-child {
+      border-bottom: none;
+      padding-bottom: 1rem;
+    }
+
+    .section-head {
+      display: grid;
+      grid-template-columns: 11.5rem 1fr;
+      gap: 1.5rem;
+      align-items: baseline;
+      margin-bottom: 1.35rem;
+    }
+
+    .section-num {
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-weight: 600;
+    }
+
+    h2 {
+      font-size: 1.35rem;
+      font-weight: normal;
+      line-height: 1.2;
+      margin-bottom: 0.35rem;
+      color: var(--ink);
+    }
+
+    .section-note {
+      font-size: 0.94rem;
+      color: var(--ink-muted);
+      margin-bottom: 0;
+    }
+
+    /* Section 01: Four-part deliverable specification strip */
+    .deliverables-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border-top: 1px solid var(--ink);
+      border-bottom: 1px solid var(--ink);
+      background-color: var(--paper-tint);
+    }
+
+    .deliverable-item {
+      padding: 0.95rem 1rem;
+      border-right: 1px solid var(--rule);
+    }
+
+    .deliverable-item:last-child {
+      border-right: none;
+    }
+
+    .deliverable-tag {
+      display: block;
+      color: var(--accent);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 0.35rem;
+    }
+
+    .deliverable-desc {
+      font-size: 0.87rem;
+      line-height: 1.48;
+      color: var(--ink);
+      margin: 0;
+    }
+
+    /* Section 02 & 03: Two-column editorial assignment ledger */
+    .ledger {
+      border-top: 1px solid var(--ink);
+    }
+
+    .ledger-entry {
+      display: grid;
+      grid-template-columns: 11.5rem 1fr;
+      gap: 1.5rem;
+      padding: 1.55rem 0;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .ledger-entry:last-child {
+      border-bottom: 1px solid var(--ink);
+    }
+
+    .ledger-rail {
+      border-right: 1px solid var(--rule);
+      padding-right: 1.1rem;
+    }
+
+    .entry-code {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 1.35rem;
+      font-weight: 600;
+      line-height: 1.1;
+      color: var(--accent);
       margin-bottom: 0.55rem;
     }
 
-    .assignment-scope {
-      margin-bottom: 0.85rem;
+    .rail-meta {
+      list-style: none;
+      margin: 0;
+      padding: 0;
     }
 
-    /* Flat 4-cell artifact bar */
+    .rail-meta li {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      line-height: 1.55;
+      color: var(--ink-muted);
+    }
+
+    .status-line {
+      margin-top: 0.45rem;
+      padding-top: 0.45rem;
+      border-top: 1px solid var(--rule);
+      color: var(--ink);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .entry-title {
+      font-size: 1.18rem;
+      font-weight: bold;
+      line-height: 1.3;
+      margin-bottom: 0.45rem;
+      color: var(--ink);
+    }
+
+    .entry-desc {
+      font-size: 0.95rem;
+      color: var(--ink);
+      margin-bottom: 0.65rem;
+    }
+
+    .entry-scope {
+      margin-bottom: 1rem;
+      color: var(--ink-muted);
+    }
+
+    /* Flat four-cell artifact bar */
     .artifacts {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      border-top: 1px solid #d0d0d0;
-      border-left: 1px solid #d0d0d0;
+      border-top: 1px solid var(--ink);
+      border-left: 1px solid var(--rule);
     }
 
     .artifact-cell {
       display: flex;
       justify-content: space-between;
       align-items: baseline;
-      gap: 0.5rem;
-      padding: 0.48rem 0.65rem;
-      border-right: 1px solid #d0d0d0;
-      border-bottom: 1px solid #d0d0d0;
-      font-size: 0.88rem;
+      gap: 0.4rem;
+      padding: 0.5rem 0.65rem;
+      border-right: 1px solid var(--rule);
+      border-bottom: 1px solid var(--rule);
+      font-size: 0.87rem;
+      background-color: var(--paper);
     }
 
     a.artifact-cell {
-      color: #0044aa;
+      color: var(--ink);
       text-decoration: none;
     }
 
     a.artifact-cell:hover,
     a.artifact-cell:focus {
-      background-color: #f4f4f0;
-      text-decoration: underline;
+      background-color: var(--accent-tint);
+      color: var(--accent);
+      text-decoration: none;
     }
 
     span.artifact-cell {
-      color: #4a4a4a;
+      color: var(--ink-muted);
     }
 
     .artifact-state {
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 0.72rem;
+      font-family: var(--font-mono);
+      font-size: 0.69rem;
       text-transform: uppercase;
-      color: #4a4a4a;
+      letter-spacing: 0.04em;
+      color: var(--ink-muted);
     }
 
-    /* Flat booktabs table for team members */
+    .artifact-state.draft {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    /* Flat booktabs-style team roster table */
+    .roster-block {
+      margin-top: 1.75rem;
+    }
+
+    .roster-title {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--ink);
+      margin-bottom: 0.6rem;
+    }
+
     .table-wrap {
       width: 100%;
       overflow-x: auto;
-      margin-top: 1.25rem;
-    }
-
-    .sub-heading {
-      font-size: 0.92rem;
-      font-weight: bold;
-      margin-bottom: 0.5rem;
-      color: #1a1a1a;
     }
 
     table {
@@ -346,9 +448,9 @@
     th,
     td {
       text-align: left;
-      vertical-align: top;
-      padding: 0.5rem 0.85rem 0.5rem 0;
-      border-bottom: 1px solid #d0d0d0;
+      vertical-align: baseline;
+      padding: 0.6rem 0.9rem 0.6rem 0;
+      border-bottom: 1px solid var(--rule);
     }
 
     th:last-child,
@@ -357,38 +459,106 @@
     }
 
     thead th {
-      font-weight: normal;
-      color: #4a4a4a;
-      border-bottom: 1px solid #1a1a1a;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ink-muted);
+      border-top: 1px solid var(--ink);
+      border-bottom: 1px solid var(--ink);
+      background-color: var(--paper-tint);
+      padding-left: 0.4rem;
       white-space: nowrap;
     }
 
-    .col-index {
-      width: 3rem;
+    tbody td {
+      padding-left: 0.4rem;
+    }
+
+    tbody tr:hover {
+      background-color: var(--paper-tint);
+    }
+
+    tbody tr:last-child td {
+      border-bottom: 1px solid var(--ink);
+    }
+
+    .col-idx {
+      width: 2.75rem;
       white-space: nowrap;
     }
 
-    /* Footer */
+    .col-id {
+      width: 6.75rem;
+      white-space: nowrap;
+    }
+
+    .col-gh {
+      white-space: nowrap;
+    }
+
+    /* Footer colophon */
     footer {
       margin-top: 2rem;
-      padding-top: 1.1rem;
-      border-top: 1px solid #d0d0d0;
+      padding-top: 1rem;
+      border-top: 2px solid var(--ink);
       display: flex;
       justify-content: space-between;
+      align-items: baseline;
       flex-wrap: wrap;
-      gap: 0.5rem 1rem;
-      font-size: 0.84rem;
-      color: #4a4a4a;
+      gap: 0.5rem 1.25rem;
+      font-size: 0.85rem;
+      color: var(--ink-muted);
     }
 
-    /* Mobile responsiveness */
-    @media (max-width: 640px) {
+    /* Responsive layout */
+    @media (max-width: 760px) {
       .page {
-        padding: 2rem 1rem 3rem;
+        padding: 1.25rem 1rem 3rem;
+      }
+
+      .masthead {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
       }
 
       h1 {
-        font-size: 1.65rem;
+        font-size: 2rem;
+      }
+
+      .section-head,
+      .ledger-entry {
+        grid-template-columns: 1fr;
+        gap: 0.5rem;
+      }
+
+      .ledger-rail {
+        border-right: none;
+        padding-right: 0;
+        padding-bottom: 0.65rem;
+        border-bottom: 1px solid var(--rule);
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        flex-wrap: wrap;
+        gap: 0.4rem 1rem;
+      }
+
+      .entry-code {
+        margin-bottom: 0;
+      }
+
+      .rail-meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.25rem 0.85rem;
+      }
+
+      .status-line {
+        margin-top: 0;
+        padding-top: 0;
+        border-top: none;
       }
 
       .deliverables-grid {
@@ -396,251 +566,310 @@
       }
 
       .deliverable-item {
-        padding: 0.75rem 0.65rem 0.75rem 0;
-        border-bottom: 1px solid #d0d0d0;
+        border-bottom: 1px solid var(--rule);
       }
 
       .deliverable-item:nth-child(2n) {
         border-right: none;
-        padding-left: 0.75rem;
-        padding-right: 0;
-      }
-
-      .deliverable-item:nth-child(odd) {
-        padding-left: 0;
       }
 
       .artifacts {
         grid-template-columns: repeat(2, 1fr);
-      }
-
-      .assignment-meta {
-        white-space: normal;
       }
     }
   </style>
 </head>
 <body>
   <div class="page">
-    <!-- Course header and single GitHub Profile link -->
-    <header>
-      <p class="course-kicker mono">Coursework &middot; M.Sc. Computer Science (2026&ndash;27)</p>
-      <h1>Computer Vision &amp; Perceptive AI</h1>
-      <p class="header-sub">Centralized coursework directory, experimental results, reports, code repositories, and presentation links.</p>
+    <!-- Running academic header -->
+    <div class="running-bar mono">
+      <span><strong>Vietnamese-German University</strong> &middot; M.Sc. Computer Science</span>
+      <span>Academic Year 2026&ndash;27</span>
+    </div>
 
-      <div class="student-bar">
-        <div class="student-meta">
-          <strong>Nguyen Tran Tuan Anh</strong>
-          <!-- Uncomment and replace with your VGU Student ID when ready:
-          <span class="sep">&middot;</span>
-          <span class="mono">ID: 2102XXXX</span>
-          -->
-          <span class="sep">&middot;</span>
-          <span class="muted">Vietnamese-German University</span>
-        </div>
-        <a class="profile-btn" href="https://github.com/nttuananh2004" target="_blank" rel="noopener noreferrer">GitHub Profile &rarr;</a>
+    <!-- Asymmetric editorial masthead -->
+    <header class="masthead">
+      <div>
+        <p class="kicker mono">Coursework Archive &middot; MCS 2026</p>
+        <h1>Computer Vision <em>&amp;</em> Perceptive AI</h1>
+        <p class="lead">
+          Centralized index of individual assignments, experimental benchmarks, summary PDF reports, reproducible repositories, and group project deliverables.
+        </p>
+        <nav aria-label="Coursework navigation">
+          <ul>
+            <li><a href="#deliverables">01. deliverables</a></li>
+            <li><a href="#individual">02. individual assignments</a></li>
+            <li><a href="#group">03. group project</a></li>
+            <li><a href="#team">04. team roster</a></li>
+          </ul>
+        </nav>
       </div>
+
+      <!-- Structured student record with single GitHub Profile exit link -->
+      <aside class="dossier" aria-label="Student record">
+        <div class="dossier-head mono">
+          <span>Student Record</span>
+          <span>VGU</span>
+        </div>
+        <dl class="dossier-list">
+          <div class="dossier-row">
+            <dt>Student</dt>
+            <dd><strong>Nguyen Tran Tuan Anh</strong></dd>
+          </div>
+          <!-- Uncomment and fill in your Student ID when ready:
+          <div class="dossier-row">
+            <dt>Student ID</dt>
+            <dd class="mono">2102XXXX</dd>
+          </div>
+          -->
+          <div class="dossier-row">
+            <dt>Program</dt>
+            <dd>M.Sc. Computer Science (AI)</dd>
+          </div>
+          <div class="dossier-row">
+            <dt>Coursework</dt>
+            <dd class="mono">4 Individual (20%) + 1 Group</dd>
+          </div>
+        </dl>
+        <a class="dossier-action" href="https://github.com/nttuananh2004" target="_blank" rel="noopener noreferrer">
+          <span>GitHub Profile</span>
+          <span>nttuananh2004 &rarr;</span>
+        </a>
+      </aside>
     </header>
 
-    <!-- Primary anchor navigation -->
-    <nav aria-label="Coursework sections">
-      <ul>
-        <li><a href="#deliverables">deliverables</a></li>
-        <li><a href="#individual">individual assignments</a></li>
-        <li><a href="#group">group project</a></li>
-      </ul>
-    </nav>
-
     <main>
-      <!-- Standard four-part deliverable format -->
+      <!-- 01. Deliverable specification -->
       <section id="deliverables">
-        <h2>Deliverable Structure</h2>
-        <p class="section-note">Each submission consists of four linked artifacts hosted on GitHub Pages, GitHub, and YouTube.</p>
+        <div class="section-head">
+          <span class="section-num mono">Section 01</span>
+          <div>
+            <h2>Deliverable Specification</h2>
+            <p class="section-note">Standard four-artifact format required for each individual and group submission.</p>
+          </div>
+        </div>
 
         <div class="deliverables-grid">
           <div class="deliverable-item">
-            <span class="deliverable-label mono">01 / Results</span>
-            <p class="deliverable-desc">GitHub Pages report covering data, methods, measurements, and comparisons.</p>
+            <span class="deliverable-tag mono">01 / Results</span>
+            <p class="deliverable-desc">GitHub Pages evaluation covering datasets, methods, measurements, and comparative plots.</p>
           </div>
           <div class="deliverable-item">
-            <span class="deliverable-label mono">02 / PDF Report</span>
-            <p class="deliverable-desc">Concise VGU summary PDF with clickable links to all submission artifacts.</p>
+            <span class="deliverable-tag mono">02 / PDF Report</span>
+            <p class="deliverable-desc">Concise VGU summary PDF containing clickable links to all submission artifacts.</p>
           </div>
           <div class="deliverable-item">
-            <span class="deliverable-label mono">03 / Code</span>
-            <p class="deliverable-desc">Reproducible GitHub repository (including 3D point cloud exports for I4).</p>
+            <span class="deliverable-tag mono">03 / Code</span>
+            <p class="deliverable-desc">Reproducible GitHub repository (including colored 3D point cloud exports for I4).</p>
           </div>
           <div class="deliverable-item">
-            <span class="deliverable-label mono">04 / Video</span>
-            <p class="deliverable-desc">~10-minute walkthrough video presenting methodology and results.</p>
+            <span class="deliverable-tag mono">04 / Video</span>
+            <p class="deliverable-desc">~10-minute walkthrough video presenting architecture, evaluation, and key findings.</p>
           </div>
         </div>
       </section>
 
-      <!-- Individual Assignments I1–I4 -->
+      <!-- 02. Individual assignments ledger -->
       <section id="individual">
-        <h2>Individual Assignments</h2>
-        <p class="section-note">Four individual submissions (I1&ndash;I4), accounting for 20% of the course grade. Artifact links will be activated as each module is completed.</p>
+        <div class="section-head">
+          <span class="section-num mono">Section 02</span>
+          <div>
+            <h2>Individual Assignments</h2>
+            <p class="section-note">Four individual modules (I1&ndash;I4), comprising 20% of the final course assessment.</p>
+          </div>
+        </div>
 
         <!-- To activate an artifact link later, replace <span class="artifact-cell">...</span> with:
              <a class="artifact-cell" href="YOUR_URL" target="_blank" rel="noopener noreferrer"><span>Results</span><span class="artifact-state">Open</span></a> -->
 
-        <article class="assignment" id="i1">
-          <div class="assignment-head">
+        <div class="ledger">
+          <article class="ledger-entry" id="i1">
+            <div class="ledger-rail">
+              <span class="entry-code">I1</span>
+              <ul class="rail-meta">
+                <li>07 Jan 2027 &middot; 23:59 ICT</li>
+                <li>Weight: 4% of course</li>
+                <li class="status-line">Not submitted</li>
+              </ul>
+            </div>
             <div>
-              <span class="assignment-id mono">I1</span>
-              <span class="assignment-title">Image Classification</span>
+              <h3 class="entry-title">Image Classification</h3>
+              <p class="entry-desc">
+                Preprocessed MNIST, Fashion-MNIST, or CIFAR-10 splits trained from scratch in PyTorch across four architectures: Softmax linear classifier, MLP, CNN, and Vision Transformer. Evaluated via confusion matrix, accuracy, precision, recall, and F1-score.
+              </p>
+              <p class="entry-scope mono">PyTorch / Linear &amp; MLP / CNN &amp; Vision Transformer</p>
+              <div class="artifacts">
+                <span class="artifact-cell"><span>Results</span><span class="artifact-state draft">Draft</span></span>
+                <span class="artifact-cell"><span>PDF Report</span><span class="artifact-state">Soon</span></span>
+                <span class="artifact-cell"><span>Code</span><span class="artifact-state">Soon</span></span>
+                <span class="artifact-cell"><span>Video</span><span class="artifact-state">Soon</span></span>
+              </div>
             </div>
-            <div class="assignment-meta mono">
-              Due 07 Jan 2027, 23:59 ICT<span class="sep">&middot;</span>4% of course<span class="sep">&middot;</span>Not submitted
-            </div>
-          </div>
-          <p class="assignment-desc">
-            Preprocessed MNIST, Fashion-MNIST, or CIFAR-10 splits trained from scratch in PyTorch across four architectures: Softmax linear classifier, MLP, CNN, and Vision Transformer. Evaluated via confusion matrix, accuracy, precision, recall, and F1-score.
-          </p>
-          <p class="assignment-scope mono">PyTorch &middot; Linear &amp; MLP &middot; CNN &amp; ViT</p>
-          <div class="artifacts">
-            <span class="artifact-cell"><span>Results</span><span class="artifact-state">Draft</span></span>
-            <span class="artifact-cell"><span>PDF Report</span><span class="artifact-state">Soon</span></span>
-            <span class="artifact-cell"><span>Code</span><span class="artifact-state">Soon</span></span>
-            <span class="artifact-cell"><span>Video</span><span class="artifact-state">Soon</span></span>
-          </div>
-        </article>
+          </article>
 
-        <article class="assignment" id="i2">
-          <div class="assignment-head">
+          <article class="ledger-entry" id="i2">
+            <div class="ledger-rail">
+              <span class="entry-code">I2</span>
+              <ul class="rail-meta">
+                <li>28 Jan 2027 &middot; 23:59 ICT</li>
+                <li>Weight: 7% of course</li>
+                <li class="status-line">Not submitted</li>
+              </ul>
+            </div>
             <div>
-              <span class="assignment-id mono">I2</span>
-              <span class="assignment-title">Detection &amp; Segmentation</span>
+              <h3 class="entry-title">Detection &amp; Segmentation</h3>
+              <p class="entry-desc">
+                Synthetic multi-object dataset (160&times;160 or 240&times;240 px) with scaling, rotation, translation, and varying occlusion. Benchmarks three recent YOLO models and RF-DETR (mAP@0.50, mAP@0.50:0.95) alongside PyTorch U-Net and UNETR++ (IoU, mIoU, Dice).
+              </p>
+              <p class="entry-scope mono">YOLO &amp; RF-DETR / U-Net &amp; UNETR++ / Occlusion Analysis</p>
+              <div class="artifacts">
+                <span class="artifact-cell"><span>Results</span><span class="artifact-state draft">Draft</span></span>
+                <span class="artifact-cell"><span>PDF Report</span><span class="artifact-state">Soon</span></span>
+                <span class="artifact-cell"><span>Code</span><span class="artifact-state">Soon</span></span>
+                <span class="artifact-cell"><span>Video</span><span class="artifact-state">Soon</span></span>
+              </div>
             </div>
-            <div class="assignment-meta mono">
-              Due 28 Jan 2027, 23:59 ICT<span class="sep">&middot;</span>7% of course<span class="sep">&middot;</span>Not submitted
-            </div>
-          </div>
-          <p class="assignment-desc">
-            Synthetic multi-object dataset (160&times;160 or 240&times;240 px) with scaling, rotation, translation, and varying occlusion. Benchmarks three recent YOLO models and RF-DETR (mAP@0.50, mAP@0.50:0.95) alongside PyTorch U-Net and UNETR++ (IoU, mIoU, Dice).
-          </p>
-          <p class="assignment-scope mono">YOLO &amp; RF-DETR &middot; U-Net &amp; UNETR++ &middot; Occlusion Analysis</p>
-          <div class="artifacts">
-            <span class="artifact-cell"><span>Results</span><span class="artifact-state">Draft</span></span>
-            <span class="artifact-cell"><span>PDF Report</span><span class="artifact-state">Soon</span></span>
-            <span class="artifact-cell"><span>Code</span><span class="artifact-state">Soon</span></span>
-            <span class="artifact-cell"><span>Video</span><span class="artifact-state">Soon</span></span>
-          </div>
-        </article>
+          </article>
 
-        <article class="assignment" id="i3">
-          <div class="assignment-head">
+          <article class="ledger-entry" id="i3">
+            <div class="ledger-rail">
+              <span class="entry-code">I3</span>
+              <ul class="rail-meta">
+                <li>18 Feb 2027 &middot; 23:59 ICT</li>
+                <li>Weight: 6% of course</li>
+                <li class="status-line">Not submitted</li>
+              </ul>
+            </div>
             <div>
-              <span class="assignment-id mono">I3</span>
-              <span class="assignment-title">Human Action Recognition</span>
+              <h3 class="entry-title">Human Action Recognition</h3>
+              <p class="entry-desc">
+                Fixed-length normalized skeleton sequences (&ge;5 actions) extracted with a pretrained pose estimator and modeled in PyTorch using MLP, 1D CNN (TCN), LSTM/GRU, and Transformer encoder. Includes parameter/latency benchmarks and a real-time sliding-window video stream application.
+              </p>
+              <p class="entry-scope mono">Skeleton Pose / TCN, RNN &amp; Transformer / Real-Time Stream App</p>
+              <div class="artifacts">
+                <span class="artifact-cell"><span>Results</span><span class="artifact-state draft">Draft</span></span>
+                <span class="artifact-cell"><span>PDF Report</span><span class="artifact-state">Soon</span></span>
+                <span class="artifact-cell"><span>Code</span><span class="artifact-state">Soon</span></span>
+                <span class="artifact-cell"><span>Video</span><span class="artifact-state">Soon</span></span>
+              </div>
             </div>
-            <div class="assignment-meta mono">
-              Due 18 Feb 2027, 23:59 ICT<span class="sep">&middot;</span>6% of course<span class="sep">&middot;</span>Not submitted
-            </div>
-          </div>
-          <p class="assignment-desc">
-            Fixed-length normalized skeleton sequences (&ge;5 actions) extracted with a pretrained pose estimator and modeled in PyTorch using MLP, 1D CNN (TCN), LSTM/GRU, and Transformer encoder. Includes parameter/latency benchmarks and a real-time sliding-window video stream application.
-          </p>
-          <p class="assignment-scope mono">Skeleton Pose &middot; TCN / RNN / Transformer &middot; Real-Time App</p>
-          <div class="artifacts">
-            <span class="artifact-cell"><span>Results</span><span class="artifact-state">Draft</span></span>
-            <span class="artifact-cell"><span>PDF Report</span><span class="artifact-state">Soon</span></span>
-            <span class="artifact-cell"><span>Code</span><span class="artifact-state">Soon</span></span>
-            <span class="artifact-cell"><span>Video</span><span class="artifact-state">Soon</span></span>
-          </div>
-        </article>
+          </article>
 
-        <article class="assignment" id="i4">
-          <div class="assignment-head">
+          <article class="ledger-entry" id="i4">
+            <div class="ledger-rail">
+              <span class="entry-code">I4</span>
+              <ul class="rail-meta">
+                <li>25 Feb 2027 &middot; 23:59 ICT</li>
+                <li>Weight: 3% of course</li>
+                <li class="status-line">Not submitted</li>
+              </ul>
+            </div>
             <div>
-              <span class="assignment-id mono">I4</span>
-              <span class="assignment-title">Stereo Vision &amp; 3D Reconstruction</span>
+              <h3 class="entry-title">Stereo Vision &amp; 3D Reconstruction</h3>
+              <p class="entry-desc">
+                Rectified stereo pairs (Middlebury/KITTI) processed via Block Matching (BM) and Semi-Global Block Matching (SGBM) to compute disparity and depth maps, evaluated by disparity MAE and runtime. Exports interactive colored 3D point clouds (PLY/PCD) to the repository.
+              </p>
+              <p class="entry-scope mono">BM &amp; SGBM / Disparity &amp; Depth Estimation / 3D Point Cloud (PLY, PCD)</p>
+              <div class="artifacts">
+                <span class="artifact-cell"><span>Results</span><span class="artifact-state draft">Draft</span></span>
+                <span class="artifact-cell"><span>PDF Report</span><span class="artifact-state">Soon</span></span>
+                <span class="artifact-cell"><span>Code</span><span class="artifact-state">Soon</span></span>
+                <span class="artifact-cell"><span>Video</span><span class="artifact-state">Soon</span></span>
+              </div>
             </div>
-            <div class="assignment-meta mono">
-              Due 25 Feb 2027, 23:59 ICT<span class="sep">&middot;</span>3% of course<span class="sep">&middot;</span>Not submitted
-            </div>
-          </div>
-          <p class="assignment-desc">
-            Rectified stereo pairs (Middlebury/KITTI) processed via Block Matching (BM) and Semi-Global Block Matching (SGBM) to compute disparity and depth maps, evaluated by disparity MAE and runtime. Exports interactive colored 3D point clouds (PLY/PCD) to the repository.
-          </p>
-          <p class="assignment-scope mono">BM &amp; SGBM &middot; Disparity &amp; Depth &middot; 3D Point Cloud (PLY/PCD)</p>
-          <div class="artifacts">
-            <span class="artifact-cell"><span>Results</span><span class="artifact-state">Draft</span></span>
-            <span class="artifact-cell"><span>PDF Report</span><span class="artifact-state">Soon</span></span>
-            <span class="artifact-cell"><span>Code</span><span class="artifact-state">Soon</span></span>
-            <span class="artifact-cell"><span>Video</span><span class="artifact-state">Soon</span></span>
-          </div>
-        </article>
+          </article>
+        </div>
       </section>
 
-      <!-- Group Project -->
+      <!-- 03. Group project & team roster -->
       <section id="group">
-        <h2>Group Project</h2>
-        <p class="section-note">Collaborative team project with shared evaluation benchmark and links to all group members.</p>
+        <div class="section-head">
+          <span class="section-num mono">Section 03</span>
+          <div>
+            <h2>Group Project</h2>
+            <p class="section-note">Collaborative vision system, comparative benchmark, and directory of group members.</p>
+          </div>
+        </div>
 
-        <article class="assignment">
-          <div class="assignment-head">
+        <div class="ledger">
+          <article class="ledger-entry">
+            <div class="ledger-rail">
+              <span class="entry-code">GROUP</span>
+              <ul class="rail-meta">
+                <li>Due 02 Mar 2027</li>
+                <li>4 Team Members</li>
+                <li class="status-line">Not submitted</li>
+              </ul>
+            </div>
             <div>
-              <span class="assignment-id mono">GROUP</span>
-              <span class="assignment-title">Team Vision System &amp; Comparative Benchmark</span>
+              <h3 class="entry-title">Team Vision System &amp; Comparative Benchmark</h3>
+              <p class="entry-desc">
+                Joint group submission containing the detailed GitHub Pages benchmark results, VGU record summary PDF, reproducible training and evaluation repository, and 10-minute presentation video.
+              </p>
+              <div class="artifacts">
+                <span class="artifact-cell"><span>Results</span><span class="artifact-state draft">Draft</span></span>
+                <span class="artifact-cell"><span>PDF Report</span><span class="artifact-state">Soon</span></span>
+                <span class="artifact-cell"><span>Code</span><span class="artifact-state">Soon</span></span>
+                <span class="artifact-cell"><span>Video</span><span class="artifact-state">Soon</span></span>
+              </div>
             </div>
-            <div class="assignment-meta mono">
-              Due 02 Mar 2027<span class="sep">&middot;</span>Not submitted
-            </div>
-          </div>
-          <p class="assignment-desc">
-            Joint group submission containing the detailed GitHub Pages results, VGU record summary PDF, reproducible training/evaluation repository, and 10-minute presentation video.
-          </p>
-          <div class="artifacts">
-            <span class="artifact-cell"><span>Results</span><span class="artifact-state">Draft</span></span>
-            <span class="artifact-cell"><span>PDF Report</span><span class="artifact-state">Soon</span></span>
-            <span class="artifact-cell"><span>Code</span><span class="artifact-state">Soon</span></span>
-            <span class="artifact-cell"><span>Video</span><span class="artifact-state">Soon</span></span>
-          </div>
+          </article>
+        </div>
 
+        <!-- Team members table -->
+        <div class="roster-block" id="team">
+          <p class="roster-title">04 / Team Roster</p>
           <div class="table-wrap">
-            <p class="sub-heading">Team Members</p>
             <table>
               <thead>
                 <tr>
-                  <th class="col-index">#</th>
-                  <th>Name</th>
-                  <th>GitHub / Course Page</th>
+                  <th class="col-idx">#</th>
+                  <th class="col-id">Student ID</th>
+                  <th>Member</th>
+                  <th class="col-gh">GitHub</th>
+                  <th>Course Page</th>
                 </tr>
               </thead>
               <tbody>
                 <tr>
                   <td class="mono">01</td>
-                  <td>Nguyen Tran Tuan Anh</td>
-                  <td class="mono"><a href="https://github.com/nttuananh2004" target="_blank" rel="noopener noreferrer">nttuananh2004</a></td>
+                  <td class="mono">&mdash;</td>
+                  <td><strong>Nguyen Tran Tuan Anh</strong></td>
+                  <td class="mono col-gh"><a href="https://github.com/nttuananh2004" target="_blank" rel="noopener noreferrer">@nttuananh2004</a></td>
+                  <td class="mono"><a href="https://nttuananh2004.github.io/" target="_blank" rel="noopener noreferrer">nttuananh2004.github.io</a></td>
                 </tr>
                 <tr>
                   <td class="mono">02</td>
-                  <td>Nguyen Dang Tuan</td>
-                  <td class="mono"><a href="https://dtuan39.github.io" target="_blank" rel="noopener noreferrer">dtuan39.github.io</a></td>
+                  <td class="mono">21026043</td>
+                  <td>Hoang Nhu Thanh</td>
+                  <td class="mono col-gh"><a href="https://github.com/thanhhoang4869" target="_blank" rel="noopener noreferrer">@thanhhoang4869</a></td>
+                  <td class="mono"><a href="https://thanhhoang4869.github.io/vgu-computer-vision/" target="_blank" rel="noopener noreferrer">thanhhoang4869.github.io/vgu-computer-vision</a></td>
                 </tr>
                 <tr>
                   <td class="mono">03</td>
-                  <td>Hoang Nhu Thanh</td>
-                  <td class="mono"><a href="https://github.com/thanhhoang4869" target="_blank" rel="noopener noreferrer">thanhhoang4869</a></td>
+                  <td class="mono">21026044</td>
+                  <td>Nguyen Dang Tuan</td>
+                  <td class="mono col-gh"><a href="https://github.com/dtuan39" target="_blank" rel="noopener noreferrer">@dtuan39</a></td>
+                  <td class="mono"><a href="https://dtuan39.github.io/" target="_blank" rel="noopener noreferrer">dtuan39.github.io</a></td>
                 </tr>
                 <tr>
                   <td class="mono">04</td>
-                  <td class="muted">Team member 4</td>
-                  <td class="mono">To be added</td>
+                  <td class="mono">21026027</td>
+                  <td>Tran Quoc Cuong</td>
+                  <td class="mono col-gh"><a href="https://github.com/quoccuong1109" target="_blank" rel="noopener noreferrer">@quoccuong1109</a></td>
+                  <td class="mono"><a href="https://quoccuong1109.github.io/" target="_blank" rel="noopener noreferrer">quoccuong1109.github.io</a></td>
                 </tr>
               </tbody>
             </table>
           </div>
-        </article>
+        </div>
       </section>
     </main>
 
     <!-- Static page footer -->
     <footer>
       <span>Nguyen Tran Tuan Anh &middot; Vietnamese-German University</span>
-      <span class="mono">Computer Vision &amp; Perceptive AI &middot; 2026&ndash;27</span>
+      <span class="mono">Computer Vision &amp; Perceptive AI &middot; Static HTML/CSS &middot; 2026&ndash;27</span>
     </footer>
   </div>
 </body>
