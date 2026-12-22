@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Academic homepage of Nguyen Tran Tuan Anh, M.Sc. Candidate in Computer Science (AI) at Vietnamese-German University and Cloud Operations & Infrastructure Associate at Accenture Vietnam.">
+  <title>Nguyen Tran Tuan Anh</title>
+  <style>
+    /* Global reset and strict flat-surface rule */
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      border-radius: 0px;
+    }
+
+    html {
+      font-size: 16px;
+      background-color: #fdfdfc;
+      color: #1a1a1a;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: #fdfdfc;
+      color: #1a1a1a;
+      font-family: Georgia, "Times New Roman", serif;
+      line-height: 1.65;
+      text-align: left;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Single-column container */
+    .page {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 3rem 1.5rem 4rem;
+    }
+
+    /* Typography and links */
+    h1,
+    h2,
+    h3,
+    p,
+    ul,
+    dl {
+      margin-top: 0;
+    }
+
+    h1 {
+      font-size: 1.9rem;
+      font-weight: normal;
+      line-height: 1.25;
+      margin-bottom: 0.35rem;
+      letter-spacing: -0.01em;
+    }
+
+    h2 {
+      font-size: 1.15rem;
+      font-weight: bold;
+      line-height: 1.3;
+      margin-bottom: 1rem;
+      color: #1a1a1a;
+    }
+
+    p {
+      margin-bottom: 0.9rem;
+    }
+
+    p:last-child {
+      margin-bottom: 0;
+    }
+
+    a {
+      color: #0044aa;
+      text-decoration: none;
+    }
+
+    a:hover,
+    a:focus {
+      text-decoration: underline;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 2px;
+    }
+
+    .muted {
+      color: #4a4a4a;
+    }
+
+    .mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.84rem;
+      color: #4a4a4a;
+    }
+
+    /* Header block */
+    header {
+      padding-bottom: 1.25rem;
+    }
+
+    .subtitle {
+      font-size: 1rem;
+      color: #4a4a4a;
+      margin-bottom: 0.5rem;
+    }
+
+    .meta-line {
+      font-size: 0.92rem;
+      color: #4a4a4a;
+      margin-bottom: 0;
+    }
+
+    .meta-line span.sep {
+      margin: 0 0.45rem;
+      color: #4a4a4a;
+    }
+
+    /* Horizontal lowercase anchor navigation */
+    nav {
+      border-top: 1px solid #d0d0d0;
+      border-bottom: 1px solid #d0d0d0;
+      padding: 0.65rem 0;
+      margin-bottom: 2rem;
+    }
+
+    nav ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem 1.35rem;
+    }
+
+    nav a {
+      font-size: 0.95rem;
+      text-transform: lowercase;
+    }
+
+    /* Main sections */
+    main section {
+      padding: 1.65rem 0;
+      border-top: 1px solid #d0d0d0;
+    }
+
+    main section:first-child {
+      padding-top: 0;
+      border-top: none;
+    }
+
+    /* Structured academic and industry entries */
+    .entry {
+      margin-bottom: 1.25rem;
+    }
+
+    .entry:last-child {
+      margin-bottom: 0;
+    }
+
+    .entry-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 1rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .entry-title {
+      font-weight: bold;
+      color: #1a1a1a;
+    }
+
+    .entry-date {
+      flex-shrink: 0;
+      white-space: nowrap;
+    }
+
+    .entry-sub {
+      color: #4a4a4a;
+      margin-bottom: 0.4rem;
+    }
+
+    .entry-list {
+      margin: 0.45rem 0 0 1.2rem;
+      padding: 0;
+    }
+
+    .entry-list li {
+      margin-bottom: 0.4rem;
+    }
+
+    .entry-list li:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Publications */
+    .pub-citation {
+      margin-bottom: 0.5rem;
+    }
+
+    .pub-details {
+      color: #4a4a4a;
+      font-size: 0.95rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .pub-links {
+      font-size: 0.92rem;
+      color: #4a4a4a;
+    }
+
+    .pub-links .sep {
+      margin: 0 0.5rem;
+    }
+
+    /* Flat booktabs-style tables for coursework and certifications */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      margin-top: 1rem;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.94rem;
+    }
+
+    th,
+    td {
+      text-align: left;
+      vertical-align: top;
+      padding: 0.55rem 0.85rem 0.55rem 0;
+      border-bottom: 1px solid #d0d0d0;
+    }
+
+    th:last-child,
+    td:last-child {
+      padding-right: 0;
+    }
+
+    thead th {
+      font-weight: normal;
+      color: #4a4a4a;
+      border-bottom: 1px solid #1a1a1a;
+      white-space: nowrap;
+    }
+
+    tbody tr:last-child td {
+      border-bottom: 1px solid #d0d0d0;
+    }
+
+    .col-id {
+      width: 3.75rem;
+      white-space: nowrap;
+    }
+
+    .col-date {
+      width: 7.5rem;
+      white-space: nowrap;
+    }
+
+    .col-status {
+      width: 5.5rem;
+      white-space: nowrap;
+    }
+
+    .col-provider {
+      width: 12.5rem;
+      white-space: nowrap;
+      color: #4a4a4a;
+    }
+
+    .cert-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .cert-list li {
+      margin-bottom: 0.25rem;
+    }
+
+    .cert-list li:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Technical skills and languages definition list */
+    .skills-list {
+      margin: 0;
+      padding: 0;
+    }
+
+    .skill-row {
+      display: grid;
+      grid-template-columns: 12.5rem 1fr;
+      gap: 0.75rem;
+      padding: 0.45rem 0;
+      border-bottom: 1px solid #d0d0d0;
+    }
+
+    .skill-row:first-child {
+      padding-top: 0;
+    }
+
+    .skill-row:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .skill-row dt {
+      font-weight: bold;
+      color: #1a1a1a;
+    }
+
+    .skill-row dd {
+      margin: 0;
+      color: #1a1a1a;
+    }
+
+    /* Footer */
+    footer {
+      margin-top: 2rem;
+      padding-top: 1.15rem;
+      border-top: 1px solid #d0d0d0;
+      font-size: 0.85rem;
+      color: #4a4a4a;
+    }
+
+    /* Mobile responsiveness */
+    @media (max-width: 620px) {
+      .page {
+        padding: 2rem 1rem 3rem;
+      }
+
+      h1 {
+        font-size: 1.65rem;
+      }
+
+      .entry-header {
+        flex-direction: column;
+        gap: 0.15rem;
+      }
+
+      .skill-row {
+        grid-template-columns: 1fr;
+        gap: 0.15rem;
+      }
+
+      .col-provider {
+        width: auto;
+        white-space: normal;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <!-- Identity and contact header -->
+    <header>
+      <h1>Nguyen Tran Tuan Anh</h1>
+      <p class="subtitle">M.Sc. Candidate in Computer Science (AI) &middot; Cloud Operations &amp; Infrastructure Associate</p>
+      <p class="meta-line">
+        Ho Chi Minh City, Vietnam
+        <span class="sep">&middot;</span>
+        <a href="mailto:nttuananh2004@gmail.com">nttuananh2004@gmail.com</a>
+        <span class="sep">&middot;</span>
+        <a href="https://www.linkedin.com/in/nguyen-tran-tuan-anh-534a5b1a5/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      </p>
+    </header>
+
+    <!-- Primary anchor navigation -->
+    <nav aria-label="Section navigation">
+      <ul>
+        <li><a href="#about">about</a></li>
+        <li><a href="#publications">publications</a></li>
+        <li><a href="#experience">experience</a></li>
+        <li><a href="#coursework">coursework</a></li>
+        <li><a href="#certifications">certifications</a></li>
+        <li><a href="#skills">skills</a></li>
+      </ul>
+    </nav>
+
+    <main>
+      <!-- Biography and academic background -->
+      <section id="about">
+        <h2>About</h2>
+        <p>
+          I hold a B.Sc. in Computer Science and am currently pursuing an M.Sc. in Computer Science (specialization in Artificial Intelligence) at Vietnamese-German University (VGU). I am the first author of an IEEE ETECOM 2026 conference paper on workload forecasting and proactive autoscaling for Kubernetes infrastructure. Alongside my graduate studies, I work in cloud infrastructure operations at Accenture Vietnam, focusing on deep learning, computer vision, and applied machine learning systems in Python, PyTorch, and C++.
+        </p>
+      </section>
+
+      <!-- Education -->
+      <section id="education">
+        <h2>Education</h2>
+
+        <div class="entry">
+          <div class="entry-header">
+            <span class="entry-title">Master of Computer Science (Specialization in AI)</span>
+            <span class="entry-date mono">Oct 2026 &ndash; 2028 (Expected)</span>
+          </div>
+          <div class="entry-sub">Vietnamese-German University (VGU)</div>
+          <p class="muted">Focus areas: Deep Learning, Neural Networks, Applied Machine Learning Systems, Computer Vision.</p>
+        </div>
+
+        <div class="entry">
+          <div class="entry-header">
+            <span class="entry-title">Bachelor of Science in Computer Science (CSE)</span>
+            <span class="entry-date mono">2022 &ndash; Nov 2026</span>
+          </div>
+          <div class="entry-sub">Vietnamese-German University (VGU)</div>
+          <p class="muted">Merit Scholarship for Outstanding Academic Performance (<span class="mono">2024 &ndash; 2025</span>).</p>
+        </div>
+      </section>
+
+      <!-- Peer-reviewed publications -->
+      <section id="publications">
+        <h2>Publications</h2>
+
+        <div class="entry">
+          <p class="pub-citation">
+            <strong>Nguyen, T.-A. T.</strong>, Le, L.-S., &amp; Tran, H.-T. (<span class="mono">2026</span>).
+            &ldquo;A Kubernetes-Native Predictive Autoscaling Framework: An Empirical Evaluation on Google Kubernetes Engine.&rdquo;
+            <em>IEEE International Conference on Emerging Trends in Engineering and Computing (ETECOM)</em>, Paris, France, <span class="mono">Sept 2026</span>.
+          </p>
+          <p class="pub-details">
+            First Author. Developed a Python time-series workload forecasting pipeline for proactive autoscaling on Google Kubernetes Engine (GKE) and conducted empirical evaluations of CPU/memory utilization and response latency against reactive autoscaling.
+          </p>
+          <p class="pub-links">
+            <a href="https://ieeexplore.ieee.org/document/11811262" target="_blank" rel="noopener noreferrer">IEEE Xplore</a>
+            <span class="sep">&middot;</span>
+            DOI: <span class="mono">10.1109/ETECOM71863.2026.11811262</span>
+          </p>
+        </div>
+      </section>
+
+      <!-- Industry experience -->
+      <section id="experience">
+        <h2>Industry Experience</h2>
+
+        <div class="entry">
+          <div class="entry-header">
+            <span class="entry-title">Cloud Operations &amp; Infrastructure Associate</span>
+            <span class="entry-date mono">April 2026 &ndash; Present</span>
+          </div>
+          <div class="entry-sub">Accenture Vietnam, Ho Chi Minh City</div>
+          <ul class="entry-list">
+            <li>Operate multi-client monitoring and observability systems across enterprise cloud environments, handling alerts in accordance with SLA targets.</li>
+            <li>Write and maintain Python and Bash scripts on Linux for system health checks, log analysis, and operational task automation.</li>
+            <li>Maintain technical runbooks and incident documentation while coordinating with engineering teams during deployments and maintenance windows.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- Graduate coursework and research archive -->
+      <section id="coursework">
+        <h2>Computer Vision &amp; Coursework</h2>
+        <p>
+          This page serves as the coursework and graduate research index for <em>Computer Vision &amp; Perceptive AI</em> (<span class="mono">2026&ndash;27</span>) in the M.Sc. program at Vietnamese-German University (VGU). Experimental results, summary reports, paper notes, and repository links are updated progressively as modules are completed.
+        </p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th class="col-id">ID</th>
+                <th>Module</th>
+                <th class="col-date">Due</th>
+                <th class="col-status">Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="mono">I1</td>
+                <td><strong>Image Classification</strong> &mdash; Linear, multilayer, convolutional, and transformer models evaluated on a shared image dataset.</td>
+                <td class="mono">07 Jan 2027</td>
+                <td class="mono">Pending</td>
+              </tr>
+              <tr>
+                <td class="mono">I2</td>
+                <td><strong>Detection &amp; Segmentation</strong> &mdash; Multi-object detection and segmentation in synthetic scenes with occlusion analysis.</td>
+                <td class="mono">28 Jan 2027</td>
+                <td class="mono">Pending</td>
+              </tr>
+              <tr>
+                <td class="mono">I3</td>
+                <td><strong>Human Action Recognition</strong> &mdash; Skeleton sequence modeling for action recognition integrated into a live stream application.</td>
+                <td class="mono">18 Feb 2027</td>
+                <td class="mono">Pending</td>
+              </tr>
+              <tr>
+                <td class="mono">I4</td>
+                <td><strong>Stereo Vision &amp; 3D Reconstruction</strong> &mdash; Disparity and depth estimation from stereo pairs for colored 3D point cloud reconstruction.</td>
+                <td class="mono">25 Feb 2027</td>
+                <td class="mono">Pending</td>
+              </tr>
+              <tr>
+                <td class="mono">Group</td>
+                <td><strong>Group Project</strong> &mdash; Collaborative vision system and comparative benchmark.</td>
+                <td class="mono">02 Mar 2027</td>
+                <td class="mono">Pending</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Professional certifications -->
+      <section id="certifications">
+        <h2>Certifications</h2>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th class="col-provider">Provider</th>
+                <th>Credential</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="col-provider">Google Cloud</td>
+                <td>
+                  <ul class="cert-list">
+                    <li><a href="https://www.credly.com/badges/bc0ee166-69da-44e2-b38f-50895d75955e/public_url" target="_blank" rel="noopener noreferrer">Professional Cloud Architect</a></li>
+                    <li><a href="https://www.credly.com/badges/063f5edf-2794-4261-925f-2cc6816ccb8d/public_url" target="_blank" rel="noopener noreferrer">Professional Cloud DevOps Engineer</a></li>
+                    <li><a href="https://www.credly.com/badges/75e960e7-a91b-4a31-bedf-755e5938cdf7/public_url" target="_blank" rel="noopener noreferrer">Associate Cloud Engineer</a></li>
+                  </ul>
+                </td>
+              </tr>
+              <tr>
+                <td class="col-provider">Amazon Web Services</td>
+                <td>
+                  <ul class="cert-list">
+                    <li><a href="https://www.credly.com/badges/f3d0934e-0c55-49df-b94f-dc475f0f0ac4/public_url" target="_blank" rel="noopener noreferrer">Solutions Architect &ndash; Associate</a></li>
+                    <li><a href="https://www.credly.com/badges/55be1be7-8a91-4266-9d8e-7f286e670cf4/public_url" target="_blank" rel="noopener noreferrer">Developer &ndash; Associate</a></li>
+                  </ul>
+                </td>
+              </tr>
+              <tr>
+                <td class="col-provider">Microsoft</td>
+                <td>
+                  <ul class="cert-list">
+                    <li><a href="https://learn.microsoft.com/api/credentials/share/en-us/TunAnhNguyn-6309/63864502A9F4FE4B?sharingId=99F869BCE6E8D4C5" target="_blank" rel="noopener noreferrer">GitHub Foundations</a></li>
+                  </ul>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Technical skills and spoken languages -->
+      <section id="skills">
+        <h2>Technical Skills &amp; Languages</h2>
+        <dl class="skills-list">
+          <div class="skill-row">
+            <dt>AI &amp; Machine Learning</dt>
+            <dd>Neural Networks, Deep Learning, PyTorch, TensorFlow, Time-Series Forecasting, Model Evaluation</dd>
+          </div>
+          <div class="skill-row">
+            <dt>Programming</dt>
+            <dd>Python (NumPy, SciPy), C++, Java, Bash, SQL (MySQL, SQLite), Data Structures &amp; Algorithms</dd>
+          </div>
+          <div class="skill-row">
+            <dt>Infrastructure &amp; Tools</dt>
+            <dd>Docker, Kubernetes (GKE), Linux System Administration, Git, CI/CD, GCP, AWS, LaTeX</dd>
+          </div>
+          <div class="skill-row">
+            <dt>Languages</dt>
+            <dd>English (Professional &mdash; IELTS 6.5), Vietnamese (Native), German (Basic &mdash; A1)</dd>
+          </div>
+        </dl>
+      </section>
+    </main>
+
+    <!-- Static page footer -->
+    <footer>
+      &copy; <span class="mono">2026</span> Nguyen Tran Tuan Anh &middot; Built as a static HTML/CSS page.
+    </footer>
+  </div>
+</body>
+</html>
